@@ -1,0 +1,12 @@
+public class Equipment {
+    //declare variables
+    String borrowers;
+    String checkOutDate;
+    String administrators;
+    String customers;
+    boolean available;
+    String returnDate;
+    String expectedReturnDate;
+    boolean checkedOut;
+
+}
