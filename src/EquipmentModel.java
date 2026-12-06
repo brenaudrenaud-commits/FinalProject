@@ -19,16 +19,22 @@ public class EquipmentModel {
     //method to check out equipment
     public void checkOutEquipment(Equipment item){
         checkedOutEquipment.add(item);
+        System.out.println("Items Checked Out: " + checkedOutEquipment.size());
     }
 
     //method to return equipment
     public boolean returnEquipment(Equipment item){
-        if (checkedOutEquipment.contains(item)){
-            checkedOutEquipment.remove(item);
-            return true;
-        }
 
-        return false;
+        if (checkedOutEquipment.size() <= 0){
+            System.out.println("nothing to return");
+            return false;
+        }
+            if (checkedOutEquipment.contains(item)){
+                checkedOutEquipment.remove(item);
+                System.out.println("(Return) Items left: " + checkedOutEquipment.size());
+                return true;
+            }
+            return false;
     }
 
 }
