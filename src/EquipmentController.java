@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -9,6 +10,7 @@ public class EquipmentController {
         this.view = view;
 
         view.CheckoutTransactionActionListener(new CheckoutTransactionListener());
+        view.ReturnEquipmentActionListener(new ReturnEquipmentListener());
 
         view.setVisible(true);
     }
@@ -17,7 +19,13 @@ public class EquipmentController {
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("checkedOUT!");
+        }
+    }
 
+    private class ReturnEquipmentListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e){
+            System.out.println("returned!");
         }
     }
 
