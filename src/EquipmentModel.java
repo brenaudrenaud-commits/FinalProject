@@ -1,6 +1,9 @@
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
+
+import static java.time.LocalTime.now;
 
 public class EquipmentModel {
 
@@ -28,7 +31,8 @@ public class EquipmentModel {
             if (getName.equals(e.getName())){
                 e.setCheckedOut(true);
                 e.setAvailable(false);
-                System.out.println(e.getName() + " is now checked out, Availability status: " + e.available);
+                e.setCheckOutDate(String.valueOf(LocalDate.now()));
+                System.out.println(e.getName() + " Checked Out On: " + e.getCheckOutDate() + " Availability Status: " + e.available);
             }
         }
 
@@ -46,7 +50,8 @@ public class EquipmentModel {
             if (getName.equals(e.getName())){
                 e.setCheckedOut(false);
                 e.setAvailable(true);
-                System.out.println(e.getName() + " is now returned, Availability status: " + e.available);
+                e.setReturnDate(String.valueOf(LocalDate.now()));
+                System.out.println(e.getName() + " Returned On: " + e.getReturnDate() + " Availability Status: " + e.available);
             }
         }
 
