@@ -1,4 +1,3 @@
-import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -6,7 +5,6 @@ public class EquipmentController {
 
     private EquipmentView view;
     private EquipmentModel model;
-    private final Equipment item = new Equipment();
 
     public EquipmentController(EquipmentView view){
         this.view = view;
@@ -18,17 +16,22 @@ public class EquipmentController {
         view.setVisible(true);
     }
 
+    //add function takes in equipment for now pass to model to add to array
+    public void addEquipment (Equipment item){
+        model.addEquipment(item);
+    }
+
     private class CheckoutTransactionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            model.checkOutEquipment(item);
+            model.checkOutEquipment(view.getEquipmentEntry());
         }
     }
 
     private class ReturnEquipmentListener implements ActionListener {
         @Override
-        public void actionPerformed(ActionEvent e){
-            model.returnEquipment(item);
+        public void actionPerformed(ActionEvent e) {
+            model.returnEquipment(view.getEquipmentEntry());
         }
     }
 

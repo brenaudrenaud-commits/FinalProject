@@ -2,14 +2,33 @@ import java.util.ArrayList;
 
 public class Equipment {
     //declare variables
-    String borrowers;
-    String checkOutDate;
+    String borrowers; //step 4
+    String checkOutDate; //start 2
     String administrators;
     String customers;
-    boolean available;
-    String returnDate;
+    boolean available; //step 3
+    String returnDate; //start 1
     String expectedReturnDate;
     boolean checkedOut;
 
+    String name;
 
+    //if checked out use boolean flag
+
+
+    public Equipment(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setCheckedOut(boolean checkedOut) {
+        this.checkedOut = checkedOut;
+    }
+
+    public boolean isCheckedOut() {
+        return checkedOut;
+    }
 }

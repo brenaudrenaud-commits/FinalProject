@@ -4,18 +4,32 @@ import java.awt.event.ActionListener;
 
 public class EquipmentView extends JFrame {
 
-    private JButton checkoutTransaction;
-    private JButton returnEquipment;
+    private JFrame jFrame;
+    private JPanel equipmentInput, buttonPanel;
+    private JTextField equipmentEntry;
+    private JButton checkoutTransaction, returnEquipment;
+
+    public String getEquipmentEntry() {
+        return equipmentEntry.getText();
+    }
 
     public EquipmentView(){
+        jFrame = new JFrame();
+        buttonPanel = new JPanel();
+        equipmentInput = new JPanel();
+        //input panel for equipment
+        equipmentEntry =  new JTextField(20);
+
         checkoutTransaction = new JButton("Check Out Equipment");
         returnEquipment = new JButton("Return");
 
-        JPanel buttons = new JPanel();
-        buttons.add(checkoutTransaction);
-        buttons.add(returnEquipment);
+        buttonPanel.add(checkoutTransaction);
+        buttonPanel.add(returnEquipment);
+        equipmentInput.add(equipmentEntry);
 
-        add(buttons, BorderLayout.NORTH);
+        //add to frame
+        add(equipmentInput, BorderLayout.SOUTH);
+        add(buttonPanel, BorderLayout.NORTH);
 
         pack();
     }
@@ -27,6 +41,10 @@ public class EquipmentView extends JFrame {
     public void ReturnEquipmentActionListener(ActionListener listener){
         returnEquipment.addActionListener(listener);
     }
+
+    //add text entry
+
+    //getter for text entry
 
 
 

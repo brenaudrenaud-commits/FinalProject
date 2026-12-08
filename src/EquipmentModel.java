@@ -16,25 +16,35 @@ public class EquipmentModel {
 
     private ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
 
-    //method to check out equipment
-    public void checkOutEquipment(Equipment item){
-        checkedOutEquipment.add(item);
-        System.out.println("Items Checked Out: " + checkedOutEquipment.size());
+    public ArrayList<Equipment> getCheckedOutEquipment() {
+        return checkedOutEquipment;
     }
+
+    //method to check out equipment
+    public void checkOutEquipment(String getName){
+        //checkedOutEquipment.add(item);
+
+        for (Equipment e : checkedOutEquipment) {
+            if (getName.equals(e.getName())){
+                e.setCheckedOut(true);
+            }
+        }
+
+        System.out.println("Items Checked Out: " + checkedOutEquipment.size());
+
+        //size() starts at 1 so you must -1 to get in bounds
+        for (int i = 0; i <= checkedOutEquipment.size() -1; i++) {
+            System.out.println("Item name: " + checkedOutEquipment.get(i).getName() + " " + checkedOutEquipment.get(i).isCheckedOut());
+        }
+    }
+
 
     //method to return equipment
-    public boolean returnEquipment(Equipment item){
-
-        if (checkedOutEquipment.size() <= 0){
-            System.out.println("nothing to return");
-            return false;
-        }
-            if (checkedOutEquipment.contains(item)){
-                checkedOutEquipment.remove(item);
-                System.out.println("(Return) Items left: " + checkedOutEquipment.size());
-                return true;
-            }
-            return false;
+    public boolean returnEquipment(String getName) {
+        return false;
     }
 
+    public void addEquipment(Equipment item) {
+        checkedOutEquipment.add(item);
+    }
 }
