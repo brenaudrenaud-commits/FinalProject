@@ -27,7 +27,8 @@ public class EquipmentModel {
         for (Equipment e : checkedOutEquipment) {
             if (getName.equals(e.getName())){
                 e.setCheckedOut(true);
-                System.out.println(e.getName() + " is now checked out");
+                e.setAvailable(false);
+                System.out.println(e.getName() + " is now checked out, Availability status: " + e.available);
             }
         }
 
@@ -44,7 +45,8 @@ public class EquipmentModel {
         for (Equipment e : checkedOutEquipment) {
             if (getName.equals(e.getName())){
                 e.setCheckedOut(false);
-                System.out.println(e.getName() + " is returned");
+                e.setAvailable(true);
+                System.out.println(e.getName() + " is now returned, Availability status: " + e.available);
             }
         }
 

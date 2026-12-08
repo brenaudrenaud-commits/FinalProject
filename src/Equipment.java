@@ -32,4 +32,7 @@ public class Equipment {
         return checkedOut;
     }
 
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
 }
