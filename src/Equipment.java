@@ -3,11 +3,11 @@ import java.util.ArrayList;
 public class Equipment {
     //declare variables
     String borrowers; //step 4
-    String checkOutDate; //start 2
+    String checkOutDate; //start 1
     String administrators;
     String customers;
     boolean available; //step 3
-    String returnDate; //start 1
+    String returnDate; //start 2
     String expectedReturnDate;
     boolean checkedOut;
 
@@ -31,4 +31,5 @@ public class Equipment {
     public boolean isCheckedOut() {
         return checkedOut;
     }
+
 }

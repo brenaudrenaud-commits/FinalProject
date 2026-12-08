@@ -21,6 +21,10 @@ public class EquipmentController {
         model.addEquipment(item);
     }
 
+    public void returnEquipment (String getName){
+        model.returnEquipment(getName);
+    }
+
     private class CheckoutTransactionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {

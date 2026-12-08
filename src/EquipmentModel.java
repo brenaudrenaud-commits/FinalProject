@@ -27,10 +27,9 @@ public class EquipmentModel {
         for (Equipment e : checkedOutEquipment) {
             if (getName.equals(e.getName())){
                 e.setCheckedOut(true);
+                System.out.println(e.getName() + " is now checked out");
             }
         }
-
-        System.out.println("Items Checked Out: " + checkedOutEquipment.size());
 
         //size() starts at 1 so you must -1 to get in bounds
         for (int i = 0; i <= checkedOutEquipment.size() -1; i++) {
@@ -40,8 +39,19 @@ public class EquipmentModel {
 
 
     //method to return equipment
-    public boolean returnEquipment(String getName) {
-        return false;
+    public void returnEquipment(String getName) {
+
+        for (Equipment e : checkedOutEquipment) {
+            if (getName.equals(e.getName())){
+                e.setCheckedOut(false);
+                System.out.println(e.getName() + " is returned");
+            }
+        }
+
+        //size() starts at 1 so you must -1 to stay in bounds
+        for (int i = 0; i <= checkedOutEquipment.size() -1; i++) {
+            System.out.println("Item name: " + checkedOutEquipment.get(i).getName() + " " + checkedOutEquipment.get(i).isCheckedOut());
+        }
     }
 
     public void addEquipment(Equipment item) {
