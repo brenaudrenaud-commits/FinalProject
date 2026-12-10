@@ -4,7 +4,6 @@ import java.awt.event.ActionListener;
 
 public class EquipmentView extends JFrame {
 
-    private JFrame jFrame;
     private JPanel equipmentInput, buttonPanel;
     private JTextField equipmentEntry;
     private JButton checkoutTransaction, returnEquipment;
@@ -14,7 +13,6 @@ public class EquipmentView extends JFrame {
     }
 
     public EquipmentView(){
-        jFrame = new JFrame();
         buttonPanel = new JPanel();
         equipmentInput = new JPanel();
         //input panel for equipment

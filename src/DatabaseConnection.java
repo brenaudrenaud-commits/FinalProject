@@ -2,7 +2,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class EquipmentDatabaseConnection {
+public class DatabaseConnection {
 
     private static final String URI = "jdbc:sqlite:equipment.db";
     private static Connection connection;

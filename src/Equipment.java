@@ -10,7 +10,6 @@ public class Equipment {
     String returnDate; //start 2
     String expectedReturnDate;
     boolean checkedOut;
-
     String name;
 
     //if checked out use boolean flag
@@ -34,6 +33,10 @@ public class Equipment {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public boolean isAvailable() {
+        return available;
     }
 
     public void setCheckOutDate(String checkOutDate) {

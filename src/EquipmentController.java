@@ -1,10 +1,17 @@
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class EquipmentController {
 
     private EquipmentView view;
     private EquipmentModel model;
+
+    private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
+
+    public static ArrayList<Equipment> getCheckedOutEquipment() {
+        return checkedOutEquipment;
+    }
 
     public EquipmentController(EquipmentView view){
         this.view = view;
