@@ -7,13 +7,11 @@ public class Equipment {
     //declare variables
     String borrowers; //NEXT STEP
     private String checkOutDate;
-    String administrators;
-    String customers;
     private boolean available;
     private String returnDate;
     String expectedReturnDate;
     private boolean checkedOut;
-    String name;
+    private String name;
 
     //if checked out use boolean flag
 

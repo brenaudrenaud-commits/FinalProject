@@ -4,7 +4,12 @@ import Model.Equipment;
 import java.sql.*;
 import java.util.ArrayList;
 
+import Model.User;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 public class Database {
+
+    private static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private static Connection connection;
 
     public Database() {
@@ -119,6 +124,54 @@ public class Database {
 
     }
 
+    private static User findUser(String username) {
+        String sql = """
+                SELECT user_id, username, password_hash, role
+                FROM users
+                WHERE username = ?
+                """;
+
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, username);
+
+
+            //prepared statements return a result set
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            //if excpects one result set while expects many both are still resultSet.next() to see if there is a next value
+            if (resultSet.next()) {
+                return new User(
+                        resultSet.getInt("user_id"),
+                        resultSet.getString("username"),
+                        resultSet.getString("password_hash"),
+                        resultSet.getString("role")
+                );
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not look up user", e);
+        }
+
+        return null;
+    }
+
+    public static User authenticate(String username, String password) {
+        User user = findUser(username);
+
+        if(user != null && encoder.matches(password, user.getPasswordHash())){
+            return user;
+        }
+
+        //either didn't find a user or null
+        return null;
+
+        //TODO
+        // verify the entered password against the stored BCrypt hash
+        // If valid, return the User
+        // Otherwise, return null
+
+    }
 
 
 }
