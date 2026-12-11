@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+
 public class Equipment {
     //declare variables
     String borrowers; //step 4

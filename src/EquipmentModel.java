@@ -23,7 +23,7 @@ public class EquipmentModel {
 
 
         for (Equipment e : list) {
-            if (getName.equals(e.getName())){
+            if (e.available && getName.equals(e.getName())){
                 e.setCheckedOut(true);
                 e.setAvailable(false);
                 e.setCheckOutDate(String.valueOf(LocalDate.now()));
@@ -35,10 +35,11 @@ public class EquipmentModel {
             }
         }
 
+        /*
         //size() starts at 1 so you must -1 to get in bounds
         for (int i = 0; i <= list.size() -1; i++) {
             System.out.println("Item name: " + list.get(i).getName() + " CheckedOut: " + list.get(i).isCheckedOut());
-        }
+        }*/
     }
 
 
@@ -48,7 +49,7 @@ public class EquipmentModel {
         ArrayList<Equipment> list = database.getAllEquipment();
 
         for (Equipment e : list) {
-            if (getName.equals(e.getName())){
+            if (!e.available && getName.equals(e.getName())){
                 e.setCheckedOut(false);
                 e.setAvailable(true);
                 e.setCheckOutDate(null); //reset day to null
@@ -60,14 +61,29 @@ public class EquipmentModel {
             }
         }
 
+        /*
         //size() starts at 1 so you must -1 to stay in bounds
         for (int i = 0; i <= list.size() -1; i++) {
             System.out.println("Item name: " + list.get(i).getName() + " CheckedOut: " + list.get(i).isCheckedOut());
-        }
+        }*/
     }
 
     //this will be insert statement
     public void addEquipment(Equipment item) {
         database.insertEquipment(item.getName());
     }
+
+    public void viewCheckedOut(){
+
+        ArrayList<Equipment> list = database.getAllEquipment();
+
+        for (Equipment e : list) {
+            if (!e.available) {
+                for (int i = 0; i <= list.size() - 1; i++) {
+                    System.out.println("Item name: " + list.get(i).getName() + " CheckedOut: " + list.get(i).isCheckedOut());
+                }
+            }
+        }
+    }
+
 }

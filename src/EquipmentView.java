@@ -6,7 +6,7 @@ public class EquipmentView extends JFrame {
 
     private JPanel equipmentInput, buttonPanel;
     private JTextField equipmentEntry;
-    private JButton checkoutTransaction, returnEquipment;
+    private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut;
 
     public String getEquipmentEntry() {
         return equipmentEntry.getText();
@@ -20,9 +20,14 @@ public class EquipmentView extends JFrame {
 
         checkoutTransaction = new JButton("Check Out Equipment");
         returnEquipment = new JButton("Return");
+        viewAllCheckedOut = new JButton("See All Checked Out Equipment");
 
+        //buttons
         buttonPanel.add(checkoutTransaction);
         buttonPanel.add(returnEquipment);
+        buttonPanel.add(viewAllCheckedOut);
+
+        //text fields
         equipmentInput.add(equipmentEntry);
 
         //add to frame
@@ -40,10 +45,9 @@ public class EquipmentView extends JFrame {
         returnEquipment.addActionListener(listener);
     }
 
-    //add text entry
-
-    //getter for text entry
-
+    public void ViewAllCheckedOut(ActionListener listener){
+        viewAllCheckedOut.addActionListener(listener);
+    }
 
 
 }

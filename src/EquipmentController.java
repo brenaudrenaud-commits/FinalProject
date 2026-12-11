@@ -19,6 +19,7 @@ public class EquipmentController {
 
         view.CheckoutTransactionActionListener(new CheckoutTransactionListener());
         view.ReturnEquipmentActionListener(new ReturnEquipmentListener());
+        view.ViewAllCheckedOut(new ViewCheckedOutActionListener());
 
         view.setVisible(true);
     }
@@ -30,6 +31,10 @@ public class EquipmentController {
 
     public void returnEquipment (String getName){
         model.returnEquipment(getName);
+    }
+
+    public void viewCheckedOut(String getName){
+        model.viewCheckedOut();
     }
 
     private class CheckoutTransactionListener implements ActionListener {
@@ -45,5 +50,13 @@ public class EquipmentController {
             model.returnEquipment(view.getEquipmentEntry());
         }
     }
+
+    private class ViewCheckedOutActionListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e){
+            model.viewCheckedOut();
+        }
+    }
+
 
 }
