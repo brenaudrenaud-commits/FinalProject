@@ -1,3 +1,6 @@
+package Database;
+
+import Model.Equipment;
 import java.sql.*;
 import java.util.ArrayList;
 
@@ -103,11 +106,11 @@ public class Database {
 
             PreparedStatement s = connection.prepareStatement(update);
             //set question marks to type
-            s.setString(1, equipment.checkOutDate);
-            s.setString(2, equipment.returnDate);
-            s.setBoolean(3, equipment.available);
-            s.setBoolean(4, equipment.checkedOut);
-            s.setString(5, equipment.name);
+            s.setString(1, equipment.getCheckOutDate());
+            s.setString(2, equipment.getReturnDate());
+            s.setBoolean(3, equipment.isAvailable());
+            s.setBoolean(4, equipment.isCheckedOut());
+            s.setString(5, equipment.getName());
             s.executeUpdate();
         }
         catch (SQLException e) {

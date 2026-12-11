@@ -1,16 +1,18 @@
+package Model;
+
 import java.util.ArrayList;
 
 
 public class Equipment {
     //declare variables
-    String borrowers; //step 4
-    String checkOutDate; //start 1
+    String borrowers; //NEXT STEP
+    private String checkOutDate;
     String administrators;
     String customers;
-    boolean available; //step 3
-    String returnDate; //start 2
+    private boolean available;
+    private String returnDate;
     String expectedReturnDate;
-    boolean checkedOut;
+    private boolean checkedOut;
     String name;
 
     //if checked out use boolean flag

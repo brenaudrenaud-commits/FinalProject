@@ -1,3 +1,5 @@
+package View;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -44,6 +46,7 @@ public class EquipmentView extends JFrame {
     public void ReturnEquipmentActionListener(ActionListener listener){
         returnEquipment.addActionListener(listener);
     }
+
 
     public void ViewAllCheckedOut(ActionListener listener){
         viewAllCheckedOut.addActionListener(listener);

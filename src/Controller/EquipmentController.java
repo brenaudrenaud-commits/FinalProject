@@ -1,3 +1,9 @@
+package Controller;
+
+import Model.Equipment;
+import Model.EquipmentModel;
+import View.EquipmentView;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -50,6 +56,7 @@ public class EquipmentController {
             model.returnEquipment(view.getEquipmentEntry());
         }
     }
+
 
     private class ViewCheckedOutActionListener implements ActionListener {
         @Override
