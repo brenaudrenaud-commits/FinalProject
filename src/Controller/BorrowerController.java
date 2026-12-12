@@ -4,6 +4,7 @@ import Database.Database;
 import Model.Equipment;
 import Model.EquipmentModel;
 import View.BorrowerView;
+import View.LoginPanel;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -28,9 +29,12 @@ public class BorrowerController {
         view.CheckoutTransactionActionListener(new CheckoutTransactionListener());
         view.ReturnEquipmentActionListener(new ReturnEquipmentListener());
         view.ViewAllCheckedOut(new ViewCheckedOutActionListener());
+        view.logoutButtonActionListener(new LogoutButtonListener());
 
         view.setVisible(true);
     }
+
+
 
     //add function takes in equipment for now pass to model to add to array
     public void insertEquipment (){
@@ -67,5 +71,13 @@ public class BorrowerController {
         }
     }
 
+    private class LogoutButtonListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            view.dispose();
+            LoginPanel loginView = new LoginPanel();
+            new LoginController(loginView);
+        }
+    }
 
 }

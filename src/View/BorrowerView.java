@@ -1,5 +1,6 @@
 package View;
 
+import Controller.BorrowerController;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -8,7 +9,7 @@ public class BorrowerView extends JFrame {
 
     private JPanel equipmentInput, buttonPanel;
     private JTextField equipmentEntry;
-    private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut;
+    private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut, logoutButton;
 
     public String getEquipmentEntry() {
         return equipmentEntry.getText();
@@ -23,11 +24,13 @@ public class BorrowerView extends JFrame {
         checkoutTransaction = new JButton("Check Out Equipment");
         returnEquipment = new JButton("Return");
         viewAllCheckedOut = new JButton("See All Checked Out Equipment");
+        logoutButton = new JButton("Log Out");
 
         //buttons
         buttonPanel.add(checkoutTransaction);
         buttonPanel.add(returnEquipment);
         buttonPanel.add(viewAllCheckedOut);
+        buttonPanel.add(logoutButton);
 
         //text fields
         equipmentInput.add(equipmentEntry);
@@ -52,5 +55,7 @@ public class BorrowerView extends JFrame {
         viewAllCheckedOut.addActionListener(listener);
     }
 
-
+    public void logoutButtonActionListener(ActionListener listener) {
+        logoutButton.addActionListener(listener);
+    }
 }

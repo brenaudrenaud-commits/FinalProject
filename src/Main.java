@@ -1,6 +1,8 @@
 import Controller.BorrowerController;
+import Controller.LoginController;
 import Database.Database;
 import View.BorrowerView;
+import View.LoginPanel;
 
 /*
 documentation time: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html#getDayOfYear()
@@ -24,11 +26,9 @@ public class Main {
 //        d.insertUser("Adam", "Adam", "BORROWER", false);
 
 
-        //LoginPanel login = new LoginPanel();
+        LoginPanel login = new LoginPanel();
+        LoginController controller = new LoginController(login);
 
-        BorrowerView bv = new BorrowerView();
-
-        BorrowerController ec = new BorrowerController(bv);
 
     }
 }
