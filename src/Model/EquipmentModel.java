@@ -77,4 +77,7 @@ public class EquipmentModel {
         }
     }
 
+    public ArrayList<Equipment> viewAllEquipment() {
+        return database.getAllEquipment();
+    }
 }

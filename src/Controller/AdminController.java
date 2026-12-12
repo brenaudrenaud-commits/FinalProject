@@ -8,6 +8,7 @@ import View.LoginPanel;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class AdminController {
 
@@ -22,6 +23,7 @@ public class AdminController {
 
         view.logoutButtonActionListener(new LogoutButtonListener());
         view.addEquipmentActionListener(new AddEquipmentListener());
+        view.viewAllEquipmentActionListener(new ViewAllEquipmentListener());
 
         //loadUsers(); TODO LATER
         view.setVisible(true);
@@ -43,6 +45,14 @@ public class AdminController {
         public void actionPerformed(ActionEvent e) {
             Equipment item = new Equipment(view.getEquipmentEntry());
             model.insertEquipment(item);
+        }
+    }
+
+    private class ViewAllEquipmentListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            ArrayList<Equipment> list = model.viewAllEquipment();
+            view.displayAllEquipment(list);
         }
     }
 }
