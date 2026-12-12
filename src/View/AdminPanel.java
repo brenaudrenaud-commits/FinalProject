@@ -5,12 +5,12 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class DashboardPanel extends JFrame {
+public class AdminPanel extends JFrame {
 
     private JTextArea output;
     private JButton logoutButton;
 
-    public DashboardPanel() {
+    public AdminPanel() {
         output = new JTextArea(12, 40);
         output.setEditable(false);
 

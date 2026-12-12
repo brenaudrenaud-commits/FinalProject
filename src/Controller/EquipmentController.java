@@ -2,7 +2,8 @@ package Controller;
 
 import Model.Equipment;
 import Model.EquipmentModel;
-import View.EquipmentView;
+import Model.User;
+import View.UserView;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 
 public class EquipmentController {
 
-    private EquipmentView view;
+    private UserView view;
     private EquipmentModel model;
 
     private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
@@ -19,7 +20,7 @@ public class EquipmentController {
         return checkedOutEquipment;
     }
 
-    public EquipmentController(EquipmentView view){
+    public EquipmentController(UserView view, User user){
         this.view = view;
         this.model = new EquipmentModel();
 

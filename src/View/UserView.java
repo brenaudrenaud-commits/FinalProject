@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class EquipmentView extends JFrame {
+public class UserView extends JFrame {
 
     private JPanel equipmentInput, buttonPanel;
     private JTextField equipmentEntry;
@@ -14,7 +14,7 @@ public class EquipmentView extends JFrame {
         return equipmentEntry.getText();
     }
 
-    public EquipmentView(){
+    public UserView(){
         buttonPanel = new JPanel();
         equipmentInput = new JPanel();
         //input panel for equipment

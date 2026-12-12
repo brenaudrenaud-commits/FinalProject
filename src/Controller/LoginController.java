@@ -2,7 +2,8 @@ package Controller;
 
 import Database.Database;
 import Model.User;
-import View.DashboardPanel;
+import View.AdminPanel;
+import View.UserView;
 import View.LoginPanel;
 
 import java.awt.event.ActionEvent;
@@ -31,7 +32,7 @@ public class LoginController {
             User user = Database.authenticate(username, password);
 
             if (user != null ){
-                showDashboard(user);
+                //showUserView(user);
                 view.dispose();
             } else {
                 System.out.println("invalid username or password");
@@ -40,9 +41,18 @@ public class LoginController {
         }
     }
 
-    private void showDashboard(User user) {
-        DashboardPanel dashboard = new DashboardPanel();
-        new DashboardController(dashboard, user);
+    private void showEquipmentView(User user) {
+        //if check to see if user is admin or borrower
+        if (!user.getIsAdmin()){
+            UserView eview = new UserView();
+            new EquipmentController(eview, user);
+        } else {
+            AdminPanel ap = new AdminPanel();
+            AdminController ac = new AdminController(ap,user);
+        }
+
+
+        //gets rid of login view
         view.dispose();
     }
 

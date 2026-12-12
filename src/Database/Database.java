@@ -33,11 +33,22 @@ public class Database {
                 )
                 """;
 
+        String createUser = """
+                CREATE TABLE IF NOT EXISTS users (
+                    userId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    role TEXT,
+                    username TEXT,
+                    passwordHash TEXT,
+                    isAdmin BOOLEAN
+                )
+                """;
+
         try {
             //create statement
             Statement statement = connection.createStatement();
 
             statement.execute(createEquipment);
+            statement.execute(createUser);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

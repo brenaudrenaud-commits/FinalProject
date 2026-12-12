@@ -1,20 +1,18 @@
 package Controller;
 
-import Database.Database;
 import Model.User;
-import View.DashboardPanel;
+import View.AdminPanel;
 import View.LoginPanel;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
-public class DashboardController {
+public class AdminController {
 
-    private DashboardPanel view;
+    private AdminPanel view;
     private User user;
 
-    public DashboardController(DashboardPanel view, User user) {
+    public AdminController(AdminPanel view, User user) {
         this.view = view;
         this.user = user;
 
