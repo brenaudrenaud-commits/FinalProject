@@ -37,7 +37,6 @@ public class LoginController {
             } else {
                 System.out.println("invalid username or password");
             }
-
         }
     }
 

@@ -75,7 +75,12 @@ public class Database {
             equipment.setString(1, name);
             equipment.setBoolean(2, available);
             equipment.setBoolean(3, checkedOut);
-            equipment.setInt(4, userId);
+            //since i initalize new equipment with null user id, must handle it
+            if(userId == null){
+                equipment.setNull(4, Types.INTEGER);
+            } else {
+                equipment.setInt(4, userId);
+            }
             equipment.executeUpdate();
 
         } catch (SQLException e) {

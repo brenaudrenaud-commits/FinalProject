@@ -60,9 +60,9 @@ public class EquipmentModel {
     }
 
 
-    //this will be insert statement
-    public void insertEquipment() {
-       database.insertEquipment();
+    //method attached to sql insert statement initalizing a new equipment as available, not checked out, and no userid attached
+    public void insertEquipment(Equipment item) {
+       database.insertEquipment(item.getName(), true, false, null);
     }
 
 

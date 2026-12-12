@@ -35,12 +35,6 @@ public class BorrowerController {
     }
 
 
-
-    //add function takes in equipment for now pass to model to add to array
-    public void insertEquipment (){
-        model.insertEquipment();
-    }
-
     public void returnEquipment (String getName){
         model.returnEquipment(getName);
     }

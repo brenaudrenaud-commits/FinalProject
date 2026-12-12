@@ -1,5 +1,7 @@
 package Controller;
 
+import Model.Equipment;
+import Model.EquipmentModel;
 import Model.User;
 import View.AdminPanel;
 import View.LoginPanel;
@@ -11,12 +13,15 @@ public class AdminController {
 
     private AdminPanel view;
     private User user;
+    private EquipmentModel model;
 
     public AdminController(AdminPanel view, User user) {
         this.view = view;
         this.user = user;
+        this.model = new EquipmentModel();
 
         view.logoutButtonActionListener(new LogoutButtonListener());
+        view.addEquipmentActionListener(new AddEquipmentListener());
 
         //loadUsers(); TODO LATER
         view.setVisible(true);
@@ -30,6 +35,14 @@ public class AdminController {
             view.dispose();
             LoginPanel loginView = new LoginPanel();
             new LoginController(loginView);
+        }
+    }
+
+    private class AddEquipmentListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            Equipment item = new Equipment(view.getEquipmentEntry());
+            model.insertEquipment(item);
         }
     }
 }

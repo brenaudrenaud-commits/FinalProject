@@ -15,15 +15,15 @@ public class Main {
 
         Database d = new Database();
 
-//        d.insertEquipment("Drill", false, true, 2);
-//        d.insertEquipment("Hammer", false, true, 3);
-//        d.insertEquipment("Camera", false, true, 2);
-//        d.insertEquipment("Computer", false, true, 2);
-//        d.insertEquipment("Shovel", false, true, 2);
-
-//        d.insertUser("Brendan", "Brendan06", "ADMIN", true);
-//        d.insertUser("Quinn", "Quinn", "BORROWER", false);
-//        d.insertUser("Adam", "Adam", "BORROWER", false);
+//        d.insertEquipment("drill", false, true, 2);
+//        d.insertEquipment("hammer", false, true, 3);
+//        d.insertEquipment("camera", false, true, 2);
+//        d.insertEquipment("computer", false, true, 2);
+//        d.insertEquipment("shovel", false, true, 2);
+//
+//        d.insertUser("brendan", "brendan", "ADMIN", true);
+//        d.insertUser("quinn", "quinn", "BORROWER", false);
+//        d.insertUser("adam", "adam", "BORROWER", false);
 
 
         LoginPanel login = new LoginPanel();
