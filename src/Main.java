@@ -2,15 +2,17 @@ import Database.Database;
 import View.LoginPanel;
 
 /*
-documentation: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html#getDayOfYear()
+documentation time: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html#getDayOfYear()
+documentation SQLite foreign keys: https://sqlite.org/foreignkeys.html
+https://www.sqlite.org/pragma.html#pragma_foreign_keys
  */
 
 public class Main {
     public static void main(String[] args) {
 
-        //Database d = new Database();
+        Database d = new Database();
 
-        LoginPanel login = new LoginPanel();
+        //LoginPanel login = new LoginPanel();
 
         //EquipmentView ev = new EquipmentView();
 

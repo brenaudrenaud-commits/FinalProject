@@ -3,7 +3,7 @@ package Controller;
 import Database.Database;
 import Model.User;
 import View.AdminPanel;
-import View.UserView;
+import View.BorrowerView;
 import View.LoginPanel;
 
 import java.awt.event.ActionEvent;
@@ -44,8 +44,8 @@ public class LoginController {
     private void showEquipmentView(User user) {
         //if check to see if user is admin or borrower
         if (!user.getIsAdmin()){
-            UserView eview = new UserView();
-            new EquipmentController(eview, user);
+            BorrowerView eview = new BorrowerView();
+            new BorrowerController(eview, user);
         } else {
             AdminPanel ap = new AdminPanel();
             AdminController ac = new AdminController(ap,user);

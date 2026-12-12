@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Equipment {
     //declare variables
-    String borrowers; //NEXT STEP
+    //String borrowers; //NEXT STEP
     private String checkOutDate;
     private boolean available;
     private String returnDate;

@@ -3,15 +3,15 @@ package Controller;
 import Model.Equipment;
 import Model.EquipmentModel;
 import Model.User;
-import View.UserView;
+import View.BorrowerView;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class EquipmentController {
+public class BorrowerController {
 
-    private UserView view;
+    private BorrowerView view;
     private EquipmentModel model;
 
     private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
@@ -20,7 +20,7 @@ public class EquipmentController {
         return checkedOutEquipment;
     }
 
-    public EquipmentController(UserView view, User user){
+    public BorrowerController(BorrowerView view, User user){
         this.view = view;
         this.model = new EquipmentModel();
 

@@ -29,7 +29,9 @@ public class Database {
                     checkOutDate TEXT,
                     returnDate TEXT,
                     available BOOLEAN,
-                    checkedOut BOOLEAN
+                    checkedOut BOOLEAN,
+                    userId INTEGER,
+                    FOREIGN KEY (userId) REFERENCES users(userId)
                 )
                 """;
 
@@ -47,8 +49,11 @@ public class Database {
             //create statement
             Statement statement = connection.createStatement();
 
-            statement.execute(createEquipment);
+            //FOREIGN key constraints
+            statement.execute("PRAGMA foreign_keys = ON");
+
             statement.execute(createUser);
+            statement.execute(createEquipment);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -137,7 +142,7 @@ public class Database {
 
     private static User findUser(String username) {
         String sql = """
-                SELECT user_id, username, password_hash, role
+                SELECT userId, username, passwordHash, role
                 FROM users
                 WHERE username = ?
                 """;
@@ -153,9 +158,9 @@ public class Database {
             //if excpects one result set while expects many both are still resultSet.next() to see if there is a next value
             if (resultSet.next()) {
                 return new User(
-                        resultSet.getInt("user_id"),
+                        resultSet.getInt("userId"),
                         resultSet.getString("username"),
-                        resultSet.getString("password_hash"),
+                        resultSet.getString("passwordHash"),
                         resultSet.getString("role")
                 );
             }
