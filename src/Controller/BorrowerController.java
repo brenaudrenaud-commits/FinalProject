@@ -1,8 +1,8 @@
 package Controller;
 
+import Database.Database;
 import Model.Equipment;
 import Model.EquipmentModel;
-import Model.User;
 import View.BorrowerView;
 
 import java.awt.event.ActionEvent;
@@ -13,6 +13,7 @@ public class BorrowerController {
 
     private BorrowerView view;
     private EquipmentModel model;
+    private Database database;
 
     private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
 
@@ -20,7 +21,7 @@ public class BorrowerController {
         return checkedOutEquipment;
     }
 
-    public BorrowerController(BorrowerView view, User user){
+    public BorrowerController(BorrowerView view){
         this.view = view;
         this.model = new EquipmentModel();
 
@@ -32,8 +33,8 @@ public class BorrowerController {
     }
 
     //add function takes in equipment for now pass to model to add to array
-    public void addEquipment (Equipment item){
-        model.addEquipment(item);
+    public void insertEquipment (){
+        model.insertEquipment();
     }
 
     public void returnEquipment (String getName){

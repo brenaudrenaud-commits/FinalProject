@@ -60,22 +60,23 @@ public class Database {
     }
 
     //INSERT INTO equipment(name, checkOutDate, returnDate, available, checkedOut)
+    public void insertEquipment() {
+    }
 
-    public void insertEquipment(String name) {
+    public void insertEquipment(String name, Boolean available, Boolean checkedOut, Integer userId) {
         String insert= """
-                INSERT INTO equipment(name)
-                VALUES (?)
+                INSERT INTO equipment(name, available, checkedOut, userId)
+                VALUES (?, ?, ?, ?)
                 """;
 
         try{
-            PreparedStatement animal = connection.prepareStatement(insert);
+            PreparedStatement equipment = connection.prepareStatement(insert);
             //set question marks to type
-            animal.setString(1, name);
-            //animal.setString(2, checkOutDate);
-            //animal.setString(3, returnDate);
-            //animal.setBoolean(4, available);
-            //animal.setBoolean(5, checkedOut);
-            animal.executeUpdate();
+            equipment.setString(1, name);
+            equipment.setBoolean(2, available);
+            equipment.setBoolean(3, checkedOut);
+            equipment.setInt(4, userId);
+            equipment.executeUpdate();
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -137,7 +138,28 @@ public class Database {
         catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
 
+    public void insertUser(String username, String password, String role, boolean isAdmin){
+        //take in plain text password but my table has the bCrypt hash
+        String passwordHash = encoder.encode(password);
+
+        String insertUser = """
+                INSERT INTO users(username, passwordHash, role, isAdmin)
+                VALUES (?,?,?,?)
+                """;
+
+        try {
+            PreparedStatement s = connection.prepareStatement(insertUser);
+            s.setString(1, username);
+            s.setString(2, passwordHash);
+            s.setString(3, role);
+            s.setBoolean(4, isAdmin);
+            s.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private static User findUser(String username) {
@@ -188,6 +210,5 @@ public class Database {
         // Otherwise, return null
 
     }
-
 
 }

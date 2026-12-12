@@ -1,5 +1,6 @@
+import Controller.BorrowerController;
 import Database.Database;
-import View.LoginPanel;
+import View.BorrowerView;
 
 /*
 documentation time: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDateTime.html#getDayOfYear()
@@ -12,14 +13,22 @@ public class Main {
 
         Database d = new Database();
 
+//        d.insertEquipment("Drill", false, true, 2);
+//        d.insertEquipment("Hammer", false, true, 3);
+//        d.insertEquipment("Camera", false, true, 2);
+//        d.insertEquipment("Computer", false, true, 2);
+//        d.insertEquipment("Shovel", false, true, 2);
+
+//        d.insertUser("Brendan", "Brendan06", "ADMIN", true);
+//        d.insertUser("Quinn", "Quinn", "BORROWER", false);
+//        d.insertUser("Adam", "Adam", "BORROWER", false);
+
+
         //LoginPanel login = new LoginPanel();
 
-        //EquipmentView ev = new EquipmentView();
+        BorrowerView bv = new BorrowerView();
 
-        //EquipmentController ec = new EquipmentController(ev);
-        //ec.addEquipment(new Equipment("computer"));
-        //ec.addEquipment(new Equipment("drill"));
-        //ec.addEquipment(new Equipment("shovel"));
+        BorrowerController ec = new BorrowerController(bv);
 
     }
 }

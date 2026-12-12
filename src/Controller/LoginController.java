@@ -32,7 +32,7 @@ public class LoginController {
             User user = Database.authenticate(username, password);
 
             if (user != null ){
-                //showUserView(user);
+                showBorrowerView(user);
                 view.dispose();
             } else {
                 System.out.println("invalid username or password");
@@ -41,11 +41,11 @@ public class LoginController {
         }
     }
 
-    private void showEquipmentView(User user) {
+    private void showBorrowerView(User user) {
         //if check to see if user is admin or borrower
         if (!user.getIsAdmin()){
             BorrowerView eview = new BorrowerView();
-            new BorrowerController(eview, user);
+            new BorrowerController(eview);
         } else {
             AdminPanel ap = new AdminPanel();
             AdminController ac = new AdminController(ap,user);

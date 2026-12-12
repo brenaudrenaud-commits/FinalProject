@@ -59,10 +59,12 @@ public class EquipmentModel {
         }
     }
 
+
     //this will be insert statement
-    public void addEquipment(Equipment item) {
-        database.insertEquipment(item.getName());
+    public void insertEquipment() {
+       database.insertEquipment();
     }
+
 
     public void viewCheckedOut(){
 
@@ -70,9 +72,7 @@ public class EquipmentModel {
 
         for (Equipment e : list) {
             if (!e.isAvailable()) {
-                for (int i = 0; i <= list.size() - 1; i++) {
-                    System.out.println("Item name: " + list.get(i).getName() + " CheckedOut: " + list.get(i).isCheckedOut());
-                }
+                    System.out.println("Item name: " + e.getName() + " CheckedOut: " + e.isCheckedOut());
             }
         }
     }
