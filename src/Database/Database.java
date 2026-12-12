@@ -110,6 +110,7 @@ public class Database {
                 equipment.setReturnDate(resultSet.getString("returnDate"));
                 equipment.setAvailable(resultSet.getBoolean("available"));
                 equipment.setCheckedOut(resultSet.getBoolean("checkedOut"));
+                equipment.setEquipmentId(resultSet.getInt("equipmentId"));
 
                 list.add(equipment);
             }
@@ -138,6 +139,26 @@ public class Database {
             s.setBoolean(3, equipment.isAvailable());
             s.setBoolean(4, equipment.isCheckedOut());
             s.setString(5, equipment.getName());
+            s.executeUpdate();
+        }
+        catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void editEquipment(int equipmentId, String updatedName){
+        String update = """
+                UPDATE equipment
+                SET name = ?
+                WHERE equipmentId = ?
+                """;
+
+        try {
+            PreparedStatement s = connection.prepareStatement(update);
+
+            s.setString(1, updatedName);
+            s.setInt(2, equipmentId);
+
             s.executeUpdate();
         }
         catch (SQLException e) {

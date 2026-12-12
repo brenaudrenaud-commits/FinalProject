@@ -24,6 +24,7 @@ public class AdminController {
         view.logoutButtonActionListener(new LogoutButtonListener());
         view.addEquipmentActionListener(new AddEquipmentListener());
         view.viewAllEquipmentActionListener(new ViewAllEquipmentListener());
+        view.editEquipmentActionListener(new EditEquipmentListener());
 
         //loadUsers(); TODO LATER
         view.setVisible(true);
@@ -53,6 +54,17 @@ public class AdminController {
         public void actionPerformed(ActionEvent e) {
             ArrayList<Equipment> list = model.viewAllEquipment();
             view.displayAllEquipment(list);
+        }
+    }
+
+    //to edit equipment im keeping track of each item by id so we can change the name and still know which item were on
+    private class EditEquipmentListener implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int equipmentId = Integer.parseInt(view.getEditEquipmentInput());
+            String updatedName = view.getUpdatedName();
+
+            model.editEquipment(equipmentId, updatedName);
         }
     }
 }

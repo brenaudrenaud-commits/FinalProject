@@ -10,15 +10,18 @@ import java.util.ArrayList;
 public class AdminPanel extends JFrame {
 
     //field is just one line area is many
-    private JTextField addEquipment;
+    private JTextField addEquipment, editEquipment, id;
     private JTextArea output;
-    private JButton logoutButton, addEquipmentButton, viewAllEquipmentButton;
+    private JButton logoutButton, addEquipmentButton, viewAllEquipmentButton, editEquipmentButton;
 
     public AdminPanel() {
         output = new JTextArea(12, 40);
         output.setEditable(false);
 
         addEquipment = new JTextField(20);
+        editEquipment = new JTextField(20);
+        id = new JTextField(20);
+        editEquipmentButton = new JButton("Edit Equipment");
         addEquipmentButton = new JButton("Add New Equipment");
         viewAllEquipmentButton = new JButton("View All Equipment");
         logoutButton = new JButton("Logout");
@@ -28,11 +31,28 @@ public class AdminPanel extends JFrame {
         buttons.add(addEquipment);
         buttons.add(logoutButton);
         buttons.add(viewAllEquipmentButton);
+        buttons.add(new JLabel("Equipment ID: "));
+        buttons.add(editEquipment);
+        buttons.add(new JLabel("New Name: "));
+        buttons.add(id);
+        buttons.add(editEquipmentButton);
 
         add(buttons, BorderLayout.NORTH);
         add(new JScrollPane(output), BorderLayout.SOUTH);
 
         pack();
+    }
+
+    public String getEditEquipmentInput(){
+        return editEquipment.getText();
+    }
+
+    public String getUpdatedName() {
+        return id.getText();
+    }
+
+    public void editEquipmentActionListener(ActionListener listener){
+        editEquipmentButton.addActionListener(listener);
     }
 
     public void logoutButtonActionListener(ActionListener listener) {
@@ -56,7 +76,7 @@ public class AdminPanel extends JFrame {
         output.setText("");
 
         for (Equipment item : list){
-            output.append("Name: " + item.getName() + " Available: " + item.isAvailable() + " Checked Out?: " + item.isCheckedOut()+ "\n");
+            output.append(" ID: " + item.equipmentId +" Name: " + item.getName() + " Available: " + item.isAvailable() + " Checked Out?: " + item.isCheckedOut()+ "\n");
         }
 
     }

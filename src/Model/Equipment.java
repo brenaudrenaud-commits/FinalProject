@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 
 public class Equipment {
+    public int equipmentId;
     //declare variables
     //String borrowers; //NEXT STEP
     private String checkOutDate;
@@ -15,6 +16,14 @@ public class Equipment {
 
     //if checked out use boolean flag
 
+
+    public int getEquipmentId() {
+        return equipmentId;
+    }
+
+    public void setEquipmentId(int equipmentId) {
+        this.equipmentId = equipmentId;
+    }
 
     public Equipment(String name) {
         this.name = name;

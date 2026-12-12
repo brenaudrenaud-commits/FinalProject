@@ -80,4 +80,8 @@ public class EquipmentModel {
     public ArrayList<Equipment> viewAllEquipment() {
         return database.getAllEquipment();
     }
+
+    public void editEquipment(int equipmentId, String updatedName) {
+        database.editEquipment(equipmentId, updatedName);
+    }
 }
