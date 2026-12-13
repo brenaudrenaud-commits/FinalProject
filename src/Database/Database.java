@@ -303,6 +303,7 @@ public class Database {
         return null;
     }
 
+
     public static User authenticate(String username, String password) {
         User user = findUser(username);
 
@@ -312,7 +313,6 @@ public class Database {
 
         //either didn't find a user or null
         return null;
-
 
     }
 
