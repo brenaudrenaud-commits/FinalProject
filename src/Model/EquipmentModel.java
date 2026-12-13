@@ -18,8 +18,8 @@ public class EquipmentModel {
 
 
     //method to check out equipment
-    public void checkOutEquipment(String getName){
-        //checkedOutEquipment.add(item);
+    //add in user id and expected return date
+    public void checkOutEquipment(String getName, int userId, String expectedReturnDate){
         //create temp array list
         ArrayList<Equipment> list = database.getAllEquipment();
         //call select statement to get information
@@ -32,7 +32,11 @@ public class EquipmentModel {
                 e.setCheckOutDate(String.valueOf(LocalDate.now()));
 
                 //call database UPDATE sql passing e so we get current equipment
-                database.updateEquipment(e);
+                //database.updateEquipment(e);
+
+                //update database with all current values (getter) being pased into constructor now
+                //new method in database to track transactions
+                database.checkOutTransaction(e.getEquipmentId(), userId, e.getCheckOutDate(), expectedReturnDate);
 
                 System.out.println(e.getName() + " Checked Out On: " + e.getCheckOutDate() + " Availability Status: " + e.isAvailable());
             }

@@ -52,7 +52,14 @@ public class BorrowerController {
         public void actionPerformed(ActionEvent e) {
             //get current user id in order to track transactions and show user specific checkouts
             int userId = user.getUserId();
-            model.checkOutEquipment(view.getEquipmentEntry());
+            //name of equipment to stay on same page as user id
+            String equipmentName = view.getEquipmentEntry();
+            //grab expected return date each checkout transaction
+            String expectedReturnDate = view.getExpectedReturnDate();
+
+            //update model call to take in equipment name userId and expected return date for each transaction
+            //model.checkOutEquipment(view.getEquipmentEntry());
+            model.checkOutEquipment(equipmentName, userId, expectedReturnDate);
         }
     }
 

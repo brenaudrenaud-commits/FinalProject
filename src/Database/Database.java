@@ -73,10 +73,6 @@ public class Database {
         }
     }
 
-    //INSERT INTO equipment(name, checkOutDate, returnDate, available, checkedOut)
-    public void insertEquipment() {
-    }
-
     public void insertEquipment(String name, Boolean available, Boolean checkedOut, Integer userId) {
         String insert= """
                 INSERT INTO equipment(name, available, checkedOut, userId)
@@ -133,6 +129,46 @@ public class Database {
             throw new RuntimeException(e);
         }
         return list;
+    }
+
+    //transactions!!
+    //method to track transactions taking in all parameters related to a transaction, equipment and user id
+    //to track which equipment was checked out by which user on which date with their expected return date
+    public void checkOutTransaction(int equipmentId, int userId, String checkOutDate, String expectedReturnDate){
+        String status = """
+                UPDATE equipment
+                SET available = false, checkedOut = true, checkOutDate = ?, userId = ?
+                WHERE equipmentId = ? AND available = true AND checkedOut = false
+                """;
+
+        //record the transaction into the transaction table
+        String transactions = """
+                INSERT INTO transactions (userId, equipmentId, checkOutDate, expectedReturnDate)
+                VALUES (?,?,?,?)
+                """;
+
+        try {
+
+            //prepared statment for status update
+            PreparedStatement statement = connection.prepareStatement(status);
+            statement.setString(1, checkOutDate);
+            statement.setInt(2, userId);
+            statement.setInt(3, equipmentId);
+            statement.executeUpdate();
+
+            //prepared statment for transactions insert
+            PreparedStatement statement2 = connection.prepareStatement(transactions);
+            statement2.setInt(1, userId);
+            statement2.setInt(2, equipmentId);
+            statement2.setString(3, checkOutDate);
+            statement2.setString(4, expectedReturnDate);
+            statement2.executeUpdate();
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     //update
@@ -244,10 +280,6 @@ public class Database {
         //either didn't find a user or null
         return null;
 
-        //TODO
-        // verify the entered password against the stored BCrypt hash
-        // If valid, return the User
-        // Otherwise, return null
 
     }
 

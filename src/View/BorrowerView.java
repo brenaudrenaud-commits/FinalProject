@@ -15,6 +15,10 @@ public class BorrowerView extends JFrame {
         return equipmentEntry.getText();
     }
 
+    public String getExpectedReturnDate(){
+        return expectedReturnDate.getText();
+    }
+
     public BorrowerView(){
         buttonPanel = new JPanel();
         equipmentInput = new JPanel();
@@ -38,7 +42,7 @@ public class BorrowerView extends JFrame {
         equipmentInput.add(equipmentEntry);
 
         //expected return date
-        equipmentInput.add(new JLabel("Ecpected Return date (YYYY-MM-DD): "));
+        equipmentInput.add(new JLabel("Ecpected Return Date (YYYY-MM-DD): "));
         equipmentInput.add(expectedReturnDate);
 
         //add to frame
