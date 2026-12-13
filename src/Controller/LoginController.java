@@ -25,10 +25,6 @@ public class LoginController {
             String username = view.getUsername();
             String password = view.getPassword();
 
-            //TODO:
-            // create a user by authenticating through the database
-            // pass the user to the dashboard
-
             User user = Database.authenticate(username, password);
 
             if (user != null ){
@@ -40,11 +36,12 @@ public class LoginController {
         }
     }
 
+    //pass in user to display current user
     private void showBorrowerView(User user) {
         //if check to see if user is admin or borrower
         if (!user.getIsAdmin()){
             BorrowerView eview = new BorrowerView();
-            new BorrowerController(eview);
+            new BorrowerController(eview, user);
         } else {
             AdminPanel ap = new AdminPanel();
             AdminController ac = new AdminController(ap,user);

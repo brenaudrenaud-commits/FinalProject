@@ -24,6 +24,7 @@ public class Main {
 //        d.insertUser("brendan", "brendan", "ADMIN", true);
 //        d.insertUser("quinn", "quinn", "BORROWER", false);
 //        d.insertUser("adam", "adam", "BORROWER", false);
+          //d.insertUser("a", "a", "BORROWER", false);
 
 
         LoginPanel login = new LoginPanel();

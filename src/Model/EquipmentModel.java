@@ -66,13 +66,13 @@ public class EquipmentModel {
     }
 
 
-    public void viewCheckedOut(){
+    public void viewAvailable(){
 
         ArrayList<Equipment> list = database.getAllEquipment();
 
         for (Equipment e : list) {
-            if (!e.isAvailable()) {
-                    System.out.println("Item name: " + e.getName() + " CheckedOut: " + e.isCheckedOut());
+            if (e.isAvailable()) {
+                    System.out.println("Item name: " + e.getName() + " Available?: " + e.isAvailable());
             }
         }
     }

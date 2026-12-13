@@ -8,7 +8,7 @@ import java.awt.event.ActionListener;
 public class BorrowerView extends JFrame {
 
     private JPanel equipmentInput, buttonPanel;
-    private JTextField equipmentEntry;
+    private JTextField equipmentEntry, expectedReturnDate;
     private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut, logoutButton;
 
     public String getEquipmentEntry() {
@@ -20,10 +20,11 @@ public class BorrowerView extends JFrame {
         equipmentInput = new JPanel();
         //input panel for equipment
         equipmentEntry =  new JTextField(20);
+        expectedReturnDate = new JTextField(10);
 
         checkoutTransaction = new JButton("Check Out Equipment");
         returnEquipment = new JButton("Return");
-        viewAllCheckedOut = new JButton("See All Checked Out Equipment");
+        viewAllCheckedOut = new JButton("See All Available Equipment");
         logoutButton = new JButton("Log Out");
 
         //buttons
@@ -33,7 +34,12 @@ public class BorrowerView extends JFrame {
         buttonPanel.add(logoutButton);
 
         //text fields
+        equipmentInput.add(new JLabel("Equipment: "));
         equipmentInput.add(equipmentEntry);
+
+        //expected return date
+        equipmentInput.add(new JLabel("Ecpected Return date (YYYY-MM-DD): "));
+        equipmentInput.add(expectedReturnDate);
 
         //add to frame
         add(equipmentInput, BorderLayout.SOUTH);
