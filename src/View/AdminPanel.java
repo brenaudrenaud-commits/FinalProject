@@ -12,7 +12,7 @@ public class AdminPanel extends JFrame {
     //field is just one line area is many
     private JTextField addEquipment, editEquipment, id;
     private JTextArea output;
-    private JButton logoutButton, addEquipmentButton, viewAllEquipmentButton, editEquipmentButton;
+    private JButton logoutButton, addEquipmentButton, viewAllEquipmentButton, editEquipmentButton, removeEquipmentButton;
 
     public AdminPanel() {
         output = new JTextArea(12, 40);
@@ -21,6 +21,7 @@ public class AdminPanel extends JFrame {
         addEquipment = new JTextField(20);
         editEquipment = new JTextField(20);
         id = new JTextField(20);
+        removeEquipmentButton = new JButton("Remove Equipment");
         editEquipmentButton = new JButton("Edit Equipment");
         addEquipmentButton = new JButton("Add New Equipment");
         viewAllEquipmentButton = new JButton("View All Equipment");
@@ -31,6 +32,7 @@ public class AdminPanel extends JFrame {
         buttons.add(addEquipment);
         buttons.add(logoutButton);
         buttons.add(viewAllEquipmentButton);
+        buttons.add(removeEquipmentButton);
         buttons.add(new JLabel("Equipment ID: "));
         buttons.add(editEquipment);
         buttons.add(new JLabel("New Name: "));
@@ -41,6 +43,10 @@ public class AdminPanel extends JFrame {
         add(new JScrollPane(output), BorderLayout.SOUTH);
 
         pack();
+    }
+
+    public void removeEquipmentActionListener(ActionListener listener){
+        removeEquipmentButton.addActionListener(listener);
     }
 
     public String getEditEquipmentInput(){
@@ -69,6 +75,7 @@ public class AdminPanel extends JFrame {
     public void viewAllEquipmentActionListener(ActionListener listener){
         viewAllEquipmentButton.addActionListener(listener);
     }
+
 
     //method for admin to display all equipment must loop through array of equipment to get all
     public void displayAllEquipment(ArrayList<Equipment> list){

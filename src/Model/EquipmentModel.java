@@ -84,4 +84,8 @@ public class EquipmentModel {
     public void editEquipment(int equipmentId, String updatedName) {
         database.editEquipment(equipmentId, updatedName);
     }
+
+    public void removeEquipment(int equipmentId) {
+        database.removeEquipment(equipmentId);
+    }
 }

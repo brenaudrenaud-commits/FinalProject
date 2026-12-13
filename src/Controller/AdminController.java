@@ -25,6 +25,7 @@ public class AdminController {
         view.addEquipmentActionListener(new AddEquipmentListener());
         view.viewAllEquipmentActionListener(new ViewAllEquipmentListener());
         view.editEquipmentActionListener(new EditEquipmentListener());
+        view.removeEquipmentActionListener(new RemoveEquipmentListener());
 
         //loadUsers(); TODO LATER
         view.setVisible(true);
@@ -65,6 +66,16 @@ public class AdminController {
             String updatedName = view.getUpdatedName();
 
             model.editEquipment(equipmentId, updatedName);
+        }
+    }
+
+    //remove equipment
+    private class RemoveEquipmentListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int equipmentId = Integer.parseInt(view.getEditEquipmentInput());
+
+            model.removeEquipment(equipmentId);
         }
     }
 }

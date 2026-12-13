@@ -237,4 +237,20 @@ public class Database {
 
     }
 
+    public void removeEquipment(int equipmentId) {
+        String delete = """
+                DELETE FROM equipment
+                WHERE equipmentId = ? AND checkedOut = false
+                """;
+
+        try {
+            PreparedStatement s = connection.prepareStatement(delete);
+
+            s.setInt(1, equipmentId);
+            s.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
