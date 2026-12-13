@@ -45,6 +45,19 @@ public class Database {
                 )
                 """;
 
+        String createTransaction = """
+                CREATE TABLE IF NOT EXISTS transactions (
+                    transactionId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    userId,
+                    equipmentId,
+                    checkOutDate TEXT,
+                    expectedReturnDate TEXT,
+                    actualReturnDate TEXT,
+                    FOREIGN KEY (userId) REFERENCES users(userId),
+                    FOREIGN KEY (equipmentId) REFERENCES equipment(equipmentId)
+                )
+                """;
+
         try {
             //create statement
             Statement statement = connection.createStatement();
@@ -54,6 +67,7 @@ public class Database {
 
             statement.execute(createUser);
             statement.execute(createEquipment);
+            statement.execute(createTransaction);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
