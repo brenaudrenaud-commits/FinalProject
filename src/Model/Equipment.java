@@ -5,16 +5,11 @@ import java.util.ArrayList;
 
 public class Equipment {
     public int equipmentId;
-    //declare variables
-    //String borrowers; //NEXT STEP
     private String checkOutDate;
     private boolean available;
     private String returnDate;
-    String expectedReturnDate;
     private boolean checkedOut;
     private String name;
-
-    //if checked out use boolean flag
 
 
     public int getEquipmentId() {

@@ -23,14 +23,14 @@ public class LoginController {
     }
 
     //listener for create account button passing in new method create user from database
-    //per requirmnet users cannot create admin account this can only create borrower account
+    //call insert user on create user database method
     private class CreateAccountListener implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent e) {
             String username = view.getUsername();
             String password = view.getPassword();
 
-            database.insertUser(username, password, "BORROWER", false);
+            database.createUser(username, password);
         }
     }
 

@@ -187,7 +187,13 @@ public class Database {
             statement.setString(1, checkOutDate);
             statement.setInt(2, userId);
             statement.setInt(3, equipmentId);
-            statement.executeUpdate();
+            //validation checking to see if rows where not updated in which case we shouldn't proceed
+            //create local variable rowsUpdated as a counter then do execute, after execute perform a check to see if counter was updated
+            int rowsUpdated = statement.executeUpdate();
+            if (rowsUpdated == 0) {
+                throw new SQLException("equipment is either unavailable or doesn't exist");
+            }
+
 
             //prepared statment for transactions insert
             PreparedStatement statement2 = connection.prepareStatement(transactions);
@@ -246,6 +252,26 @@ public class Database {
         }
         catch (SQLException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    //validation to create an account
+    public void createUser(String username, String password){
+
+        //validation for null input
+        if (username.isBlank() || password.isBlank()){
+            System.out.println("username and password cant be empty");
+            return;
+        }
+
+        //check if user name doesnt exist
+        if (findUser(username) == null){
+
+            //if doesnt exist call insert user and provide inputed username
+            // and hardcoded roll becasue users cannot create admin account
+            insertUser(username, password, "BORROWER", false);
+        } else {
+            System.out.println("Username already exists");
         }
     }
 

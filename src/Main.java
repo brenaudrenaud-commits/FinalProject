@@ -15,17 +15,7 @@ public class Main {
 
         Database d = new Database();
 
-//        d.insertEquipment("drill", false, true, 2);
-//        d.insertEquipment("hammer", false, true, 3);
-//        d.insertEquipment("camera", false, true, 2);
-//        d.insertEquipment("computer", false, true, 2);
-//        d.insertEquipment("shovel", false, true, 2);
-//
-//        d.insertUser("brendan", "brendan", "ADMIN", true);
-//        d.insertUser("quinn", "quinn", "BORROWER", false);
-//        d.insertUser("adam", "adam", "BORROWER", false);
-          //d.insertUser("a", "a", "BORROWER", false);
-
+        //d.insertUser("admin", "admin", "ADMIN", true);
 
         LoginPanel login = new LoginPanel();
         LoginController controller = new LoginController(login);
