@@ -1,13 +1,17 @@
 package View;
 
 import Controller.BorrowerController;
+import Model.Equipment;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class BorrowerView extends JFrame {
 
     private JPanel equipmentInput, buttonPanel;
+    private JTextArea output;
     private JTextField equipmentEntry, expectedReturnDate;
     private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut, logoutButton;
 
@@ -20,6 +24,9 @@ public class BorrowerView extends JFrame {
     }
 
     public BorrowerView(){
+        output = new JTextArea(12, 40);
+        output.setEditable(false);
+
         buttonPanel = new JPanel();
         equipmentInput = new JPanel();
         //input panel for equipment
@@ -46,8 +53,9 @@ public class BorrowerView extends JFrame {
         equipmentInput.add(expectedReturnDate);
 
         //add to frame
-        add(equipmentInput, BorderLayout.SOUTH);
+        add(equipmentInput, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.NORTH);
+        add(new JScrollPane(output), BorderLayout.SOUTH);
 
         pack();
     }
@@ -67,5 +75,13 @@ public class BorrowerView extends JFrame {
 
     public void logoutButtonActionListener(ActionListener listener) {
         logoutButton.addActionListener(listener);
+    }
+
+    public void displayAvailable(ArrayList<Equipment> list) {
+        output.setText("");
+
+        for (Equipment item : list){
+            output.append(" ID: " + item.equipmentId +" Name: " + item.getName() + "\n");
+        }
     }
 }

@@ -100,6 +100,39 @@ public class Database {
     }
 
     //select statement
+    public ArrayList<Equipment> getAllAvailableEquipment(){
+        //create temp array list
+        ArrayList<Equipment> list = new ArrayList<Equipment>();
+
+        String select = """
+                SELECT *
+                FROM equipment
+                WHERE available = true
+                """;
+
+        try {
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(select);
+
+            while(resultSet.next()){
+                Equipment equipment = new Equipment(resultSet.getString("name"));
+
+                equipment.setCheckOutDate(resultSet.getString("checkOutDate"));
+                equipment.setReturnDate(resultSet.getString("returnDate"));
+                equipment.setAvailable(resultSet.getBoolean("available"));
+                equipment.setCheckedOut(resultSet.getBoolean("checkedOut"));
+                equipment.setEquipmentId(resultSet.getInt("equipmentId"));
+
+                list.add(equipment);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return list;
+    }
+
+    //select statement
     public ArrayList<Equipment> getAllEquipment(){
         //create temp array list
         ArrayList<Equipment> list = new ArrayList<Equipment>();

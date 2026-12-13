@@ -43,10 +43,6 @@ public class BorrowerController {
         model.returnEquipment(getName);
     }
 
-    public void viewAvailable(String getName){
-        model.viewAvailable();
-    }
-
     private class CheckoutTransactionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -74,7 +70,8 @@ public class BorrowerController {
     private class ViewAvailableActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e){
-            model.viewAvailable();
+            ArrayList<Equipment> list = model.viewAvailable();
+            view.displayAvailable(list);
         }
     }
 

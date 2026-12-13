@@ -14,8 +14,6 @@ public class EquipmentModel {
         database = new Database();
     }
 
-    //private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
-
 
     //method to check out equipment
     //add in user id and expected return date
@@ -70,17 +68,6 @@ public class EquipmentModel {
     }
 
 
-    public void viewAvailable(){
-
-        ArrayList<Equipment> list = database.getAllEquipment();
-
-        for (Equipment e : list) {
-            if (e.isAvailable()) {
-                    System.out.println("Item name: " + e.getName() + " Available?: " + e.isAvailable());
-            }
-        }
-    }
-
     public ArrayList<Equipment> viewAllEquipment() {
         return database.getAllEquipment();
     }
@@ -91,5 +78,9 @@ public class EquipmentModel {
 
     public void removeEquipment(int equipmentId) {
         database.removeEquipment(equipmentId);
+    }
+
+    public ArrayList<Equipment> viewAvailable() {
+        return database.getAllAvailableEquipment();
     }
 }

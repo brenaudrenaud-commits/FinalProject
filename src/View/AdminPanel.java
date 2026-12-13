@@ -83,7 +83,7 @@ public class AdminPanel extends JFrame {
         output.setText("");
 
         for (Equipment item : list){
-            output.append(" ID: " + item.equipmentId +" Name: " + item.getName() + " Available: " + item.isAvailable() + " Checked Out?: " + item.isCheckedOut()+ "\n");
+            output.append(" ID: " + item.equipmentId +" Name: " + item.getName() + " Available: " + item.isAvailable() + " Checked Out: " + item.isCheckedOut()+ "\n");
         }
 
     }
