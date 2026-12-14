@@ -41,20 +41,19 @@ public class EquipmentModel {
         }
     }
 
-
-    //method to return equipment
-    public void returnEquipment(String getName) {
+    public void returnTransaction(String equipmentName, int userId) {
 
         ArrayList<Equipment> list = database.getAllEquipment();
 
         for (Equipment e : list) {
-            if (e.isCheckedOut() && getName.equals(e.getName())){
+            if (e.isCheckedOut() && equipmentName.equals(e.getName())){
+                int equipmentId = e.getEquipmentId();
                 e.setCheckedOut(false);
                 e.setAvailable(true);
-                e.setCheckOutDate(null); //reset day to null
-                e.setReturnDate(String.valueOf(LocalDate.now()));
+                e.setCheckOutDate(null);
+                LocalDate returnDate = LocalDate.now();
 
-                database.updateEquipment(e);
+                database.returnTransaction(equipmentId, userId, String.valueOf(returnDate));
 
                 System.out.println(e.getName() + " Returned On: " + e.getReturnDate() + " Availability Status: " + e.isAvailable());
             }
@@ -66,7 +65,6 @@ public class EquipmentModel {
     public void insertEquipment(Equipment item) {
        database.insertEquipment(item.getName(), true, false, null);
     }
-
 
     public ArrayList<Equipment> viewAllEquipment() {
         return database.getAllEquipment();
@@ -83,4 +81,5 @@ public class EquipmentModel {
     public ArrayList<Equipment> viewAvailable() {
         return database.getAllAvailableEquipment();
     }
+
 }

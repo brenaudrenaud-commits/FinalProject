@@ -13,7 +13,7 @@ public class BorrowerView extends JFrame {
     private JPanel equipmentInput, buttonPanel;
     private JTextArea output;
     private JTextField equipmentEntry, expectedReturnDate;
-    private JButton checkoutTransaction, returnEquipment, viewAllCheckedOut, logoutButton;
+    private JButton checkoutTransaction, returnTransaction, viewAllCheckedOut, logoutButton;
 
     public String getEquipmentEntry() {
         return equipmentEntry.getText();
@@ -34,13 +34,13 @@ public class BorrowerView extends JFrame {
         expectedReturnDate = new JTextField(10);
 
         checkoutTransaction = new JButton("Check Out Equipment");
-        returnEquipment = new JButton("Return");
+        returnTransaction = new JButton("Return");
         viewAllCheckedOut = new JButton("See All Available Equipment");
         logoutButton = new JButton("Log Out");
 
         //buttons
         buttonPanel.add(checkoutTransaction);
-        buttonPanel.add(returnEquipment);
+        buttonPanel.add(returnTransaction);
         buttonPanel.add(viewAllCheckedOut);
         buttonPanel.add(logoutButton);
 
@@ -64,10 +64,9 @@ public class BorrowerView extends JFrame {
         checkoutTransaction.addActionListener(listener);
     }
 
-    public void ReturnEquipmentActionListener(ActionListener listener){
-        returnEquipment.addActionListener(listener);
+    public void ReturnTransactionActionListener(ActionListener listener){
+        returnTransaction.addActionListener(listener);
     }
-
 
     public void ViewAllCheckedOut(ActionListener listener){
         viewAllCheckedOut.addActionListener(listener);

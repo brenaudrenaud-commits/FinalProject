@@ -164,6 +164,47 @@ public class Database {
         return list;
     }
 
+    public void returnTransaction(int equipmentId, int userId, String returnDate) {
+        String status = """
+                UPDATE equipment
+                SET available = true, checkedOut = false, checkOutDate = NULL, userId = NULL, returnDate = ?
+                WHERE userId = ? AND equipmentId = ? AND available = false AND checkedOut = true
+                """;
+
+        //update existing transaction with actual return date which is null befroe return
+        String transactions = """
+                UPDATE transactions
+                SET actualReturnDate = ?
+                WHERE userId = ? AND equipmentId = ? AND actualReturnDate IS NULL
+                """;
+
+        try {
+
+            //prepared statment for status update
+            PreparedStatement statement = connection.prepareStatement(status);
+            statement.setString(1, returnDate);
+            statement.setInt(2, userId);
+            statement.setInt(3, equipmentId);
+            //validation checking to see if rows where not updated in which case we shouldn't proceed
+            //create local variable rowsUpdated as a counter then do execute, after execute perform a check to see if counter was updated
+            int rowsUpdated = statement.executeUpdate();
+            if (rowsUpdated == 0) {
+                throw new SQLException("equipment is either unavailable or doesn't exist");
+            }
+
+
+            //prepared statment for transactions insert
+            PreparedStatement statement2 = connection.prepareStatement(transactions);
+            statement2.setString(1, returnDate);
+            statement2.setInt(2, userId);
+            statement2.setInt(3, equipmentId);
+            statement2.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     //transactions!!
     //method to track transactions taking in all parameters related to a transaction, equipment and user id
     //to track which equipment was checked out by which user on which date with their expected return date

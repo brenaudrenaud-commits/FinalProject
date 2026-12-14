@@ -18,6 +18,7 @@ public class BorrowerController {
     private BorrowerView view;
     private EquipmentModel model;
     private Database database;
+    private Equipment equipment;
 
     private static ArrayList<Equipment> checkedOutEquipment = new ArrayList<Equipment>();
 
@@ -31,7 +32,8 @@ public class BorrowerController {
         this.model = new EquipmentModel();
 
         view.CheckoutTransactionActionListener(new CheckoutTransactionListener());
-        view.ReturnEquipmentActionListener(new ReturnEquipmentListener());
+        //view.ReturnEquipmentActionListener(new ReturnEquipmentListener());
+        view.ReturnTransactionActionListener(new ReturnTransactionListener());
         view.ViewAllCheckedOut(new ViewAvailableActionListener());
         view.logoutButtonActionListener(new LogoutButtonListener());
 
@@ -39,8 +41,14 @@ public class BorrowerController {
     }
 
 
-    public void returnEquipment (String getName){
-        model.returnEquipment(getName);
+    private class ReturnTransactionListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String equipmentName = view.getEquipmentEntry();
+            int userId = user.getUserId();
+
+            model.returnTransaction(equipmentName, userId);
+        }
     }
 
     private class CheckoutTransactionListener implements ActionListener {
@@ -58,14 +66,6 @@ public class BorrowerController {
             model.checkOutEquipment(equipmentName, userId, expectedReturnDate);
         }
     }
-
-    private class ReturnEquipmentListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            model.returnEquipment(view.getEquipmentEntry());
-        }
-    }
-
 
     private class ViewAvailableActionListener implements ActionListener {
         @Override

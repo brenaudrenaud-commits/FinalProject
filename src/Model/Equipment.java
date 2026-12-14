@@ -12,10 +12,6 @@ public class Equipment {
     private String name;
 
 
-    public int getEquipmentId() {
-        return equipmentId;
-    }
-
     public void setEquipmentId(int equipmentId) {
         this.equipmentId = equipmentId;
     }
@@ -58,5 +54,9 @@ public class Equipment {
 
     public void setReturnDate(String returnDate) {
         this.returnDate = returnDate;
+    }
+
+    public int getEquipmentId() {
+        return equipmentId;
     }
 }

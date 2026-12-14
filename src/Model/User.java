@@ -4,6 +4,7 @@ package Model;
 
 
 public class User {
+
     public enum Role { ADMIN, BORROWER}
 
     private final int userId;
