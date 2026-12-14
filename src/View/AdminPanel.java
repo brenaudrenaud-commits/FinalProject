@@ -49,14 +49,6 @@ public class AdminPanel extends JFrame {
         removeEquipmentButton.addActionListener(listener);
     }
 
-    public String getEditEquipmentInput(){
-        return editEquipment.getText();
-    }
-
-    public String getUpdatedName() {
-        return id.getText();
-    }
-
     public void editEquipmentActionListener(ActionListener listener){
         editEquipmentButton.addActionListener(listener);
     }
@@ -67,15 +59,22 @@ public class AdminPanel extends JFrame {
 
     public void addEquipmentActionListener(ActionListener listener){addEquipmentButton.addActionListener(listener);}
 
+    public void viewAllEquipmentActionListener(ActionListener listener){
+        viewAllEquipmentButton.addActionListener(listener);
+    }
+
     //getter for text field to add new equipment
     public String getEquipmentEntry(){
         return addEquipment.getText();
     }
 
-    public void viewAllEquipmentActionListener(ActionListener listener){
-        viewAllEquipmentButton.addActionListener(listener);
+    public String getEditEquipmentInput(){
+        return editEquipment.getText();
     }
 
+    public String getUpdatedName() {
+        return id.getText();
+    }
 
     //method for admin to display all equipment must loop through array of equipment to get all
     public void displayAllEquipment(ArrayList<Equipment> list){

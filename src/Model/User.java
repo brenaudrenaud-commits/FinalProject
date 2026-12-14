@@ -13,6 +13,13 @@ public class User {
     private final Role role;
     private boolean isAdmin;
 
+    public User(int userId, String username, String passwordHash, String role) {
+        this.userId = userId;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.role = Role.valueOf(role);
+    }
+
     public boolean getIsAdmin() {
         //check if admin
         if (role == Role.ADMIN){
@@ -21,17 +28,6 @@ public class User {
             isAdmin = false;
         }
         return isAdmin;
-    }
-
-    public void setAdmin(boolean admin) {
-        isAdmin = admin;
-    }
-
-    public User(int userId, String username, String passwordHash, String role) {
-        this.userId = userId;
-        this.username = username;
-        this.passwordHash = passwordHash;
-        this.role = Role.valueOf(role);
     }
 
     public int getUserId() { return userId; }
